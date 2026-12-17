@@ -7,11 +7,12 @@
     }
   ],
   "rules": [
-    "Bible versions allowed: Tamil (பழைய மொழிபெயர்ப்பு), English (ESV).",
-    "Syllabus for Prelims: to be announced.",
+    "Bible versions: Tamil (பழைய மொழிபெயர்ப்பு), English (ESV).",
+    "Syllabus for Prelims: The Book of Ezekiel and Romans.",
     "For all subsequent rounds: The entire Bible.",
+    "Answers should be written in only one language (either English or Tamil, not both).",
     "No phones, gadgets, or any form of notes are allowed during the quiz.",
-    "In all matters, the Quiz Master's decision is final."
+    "In all matters, the Quiz Masters’ discretion is final."
   ],
   "submission": {
     "required": false

@@ -28,7 +28,7 @@ export function renderAbout(): void {
             <span class="text-muted">${about.ageGroupLabel}:</span> ${about.ageGroup}
           </p>
         </div>
-        <blockquote class="frame relative mt-12 rounded-md bg-page px-6 py-12 sm:px-12">
+        <blockquote class="frame relative mt-12 bg-surface px-6 py-12 sm:px-12">
           <span class="absolute left-6 top-1 font-display text-8xl leading-none text-accent" aria-hidden="true">&ldquo;</span>
           <p class="relative font-display text-xs font-bold uppercase tracking-[0.25em] text-muted">${about.mottoLabel}</p>
           <p class="relative mt-3 font-heading text-3xl font-bold leading-tight text-primary sm:text-4xl">${about.motto}</p>

@@ -9,7 +9,6 @@ import { renderSchedule } from "./sections/schedule";
 import { renderGeneralRules } from "./sections/general-rules";
 import { renderContacts } from "./sections/contacts";
 
-const root = document.documentElement;
 const menu = document.getElementById("nav-mobile");
 const menuButton = document.getElementById("menu-toggle");
 
@@ -34,17 +33,6 @@ function renderNav(): void {
     }
   } catch (e) {
     console.error(":::::renderNav:::::", e);
-  }
-}
-
-/** Switches light/dark and remembers the choice. */
-function toggleTheme(): void {
-  try {
-    const next = root.dataset["theme"] === "dark" ? "light" : "dark";
-    root.dataset["theme"] = next;
-    localStorage.setItem("theme", next);
-  } catch (e) {
-    console.error(":::::toggleTheme:::::", e);
   }
 }
 
@@ -85,5 +73,4 @@ renderEventDetails();
 renderSchedule();
 renderGeneralRules();
 renderContacts();
-document.getElementById("theme-toggle")?.addEventListener("click", toggleTheme);
 menuButton?.addEventListener("click", () => setMenuOpen(menu?.classList.contains("hidden") ?? false));

@@ -1,13 +1,13 @@
 import { data } from "../data";
 import type { EventMode } from "../types";
-import { eventTag, sectionHeading } from "./shared";
+import { eventBadge, eventTag, sectionHeading } from "./shared";
 
 type Filter = EventMode | "all";
 
 const chipBase =
-  "rounded-sm border px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors";
+  "rounded-full border px-4 py-2 font-display text-xs font-bold uppercase tracking-wider transition-colors";
 const chipOn = "border-primary bg-primary text-on-primary";
-const chipOff = "border-accent bg-page hover:border-primary";
+const chipOff = "border-accent bg-surface hover:border-primary";
 
 /** Shows only the cards of one mode (or all) and marks the active filter chip. */
 function setEventFilter(filter: Filter): void {
@@ -43,8 +43,8 @@ export function renderEvents(): void {
       .map(
         (e) => `
           <li data-event-card data-mode="${e.mode}">
-            <article class="flex h-full flex-col rounded-md border border-accent bg-page p-6 motion-safe:transition motion-safe:hover:-translate-y-1 hover:border-primary">
-              <div>${eventTag(e.mode)}</div>
+            <article class="flex h-full flex-col rounded-3xl border-2 border-accent bg-surface p-6 motion-safe:transition motion-safe:hover:-translate-y-1 hover:border-primary">
+              <div class="flex items-center justify-between gap-3">${eventBadge(e.id)}${eventTag(e.mode)}</div>
               <h3 class="mt-4 font-heading text-3xl font-bold leading-tight">${e.name}</h3>
               <p class="mt-2 text-lg leading-snug">${e.tagline}</p>
               <blockquote class="mt-4 border-t border-line pt-4 italic text-muted">

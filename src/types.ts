@@ -104,7 +104,8 @@ export interface SiteData {
     venueLabel: string;
   };
   events: EventItem[];
-  generalRules: { items: { label: string; content: string }[]; finalNote: string };
+  /** `icon` is an icon name from src/sections/shared.ts. */
+  generalRules: { items: { label: string; content: string; icon?: string }[]; finalNote: string };
   schedule: ScheduleDay[];
   contacts: { list: Contact[] };
   /** `mailBody` is the text prefilled in the email a participant opens from an event. */

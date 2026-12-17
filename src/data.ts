@@ -1,9 +1,9 @@
 import type { SiteData } from "./types";
 import treasureHunt from "./content/events/treasure-hunt.json";
 import singing from "./content/events/singing.json";
-import photography from "./content/events/photography.json";
+import painting from "./content/events/painting.json";
 import quiz from "./content/events/quiz.json";
-import clayModeling from "./content/events/clay-modeling.json";
+import mime from "./content/events/mime.json";
 import blockAndTackle from "./content/events/block-and-tackle.json";
 import surpriseEvent from "./content/events/surprise-event.json";
 import reels from "./content/events/reels.json";
@@ -35,18 +35,17 @@ export const data: SiteData = {
   ],
 
   eventInfo: {
-    date: "date", // UPDATE (2026 was 21 February 2026)
-    time: "time", // UPDATE
-    // UNVERIFIED: the 2026 hero said "Palavakkam, ECR" but the contact address said "PRS Nagar, Bharathi Nagar" - confirm which is right.
-    venue: "CSI Church of Jesus Christ, Palavakkam, ECR",
-    address: "1/3, SH 49, PRS Nagar, Bharathi Nagar, Chennai, Tamil Nadu 600041",
+    date: "Saturday, 23 January 2027",
+    time: "9:30 am",
+    venue: "CSI Church of Jesus Christ",
+    address: "1/3, SH 49, PRS Nagar, Bharathi Nagar, Palavakkam, Chennai, Tamil Nadu 600041",
     // UNVERIFIED: open this link once and check it lands on the church.
     mapLink: "https://maps.app.goo.gl/r6vGZ9J2d7xYwS3f9",
-    startsAt: "2027-01-01T09:00:00+05:30", // UPDATE: countdown target, with the +05:30 India offset
+    startsAt: "2027-01-23T09:30:00+05:30", // countdown target, with the +05:30 India offset
   },
 
   hero: {
-    description: "one line biblical description", // UPDATE
+    description: "Come with an open heart. Leave with a renewed mind.",
     image: { src: "/church.webp", alt: "CSI Church of Jesus Christ", caption: "CSI Church of Jesus Christ" },
     buttons: { events: "View events", map: "Open in Google Maps" },
     countdown: {
@@ -78,11 +77,16 @@ export const data: SiteData = {
   // UPDATE: the whole theme block changes every year (2026 was "Teshuvah").
   theme: {
     label: "This year's theme",
-    title: "theme title",
-    subtitle: "theme subtitle",
-    description: "theme description",
-    connection: "theme connection",
-    verse: { text: "verse text", reference: "verse reference", translation: "translation" },
+    title: "Metanoia",
+    subtitle: "Be Transformed",
+    description:
+      "Metanoia is a call to today’s youth to be truly transformed, not merely informed. We are surrounded by the patterns of this world, yet God invites us to a renewed mind and a changed heart. This is not a surface change but a deep turning, so that in every choice we can discern what is good, acceptable, and perfect in His sight.",
+    connection: "", // the invitation has no separate connection text
+    verse: {
+      text: "“Do not be conformed to this world, but be transformed by the renewal of your mind, that by testing you may discern what is the will of God, what is good and acceptable and perfect.”",
+      reference: "Romans 12:2",
+      translation: "ESV", // UNVERIFIED: the invitation names the verse but not the version; the wording is the ESV
+    },
   },
 
   tagLabels: { online: "Online", offline: "On-site" },
@@ -123,14 +127,6 @@ export const data: SiteData = {
   // src/content/events/<id>.json, which the event in-charges edit through the editor form. The Bible texts are suggestions (KJV).
   events: [
     {
-      id: "treasure-hunt",
-      name: "Treasure Hunt",
-      mode: "offline",
-      tagline: "Race through clues, solve the mystery, claim the treasure.",
-      bible: { text: "“Seek, and ye shall find.”", reference: "Matthew 7:7" },
-      ...treasureHunt,
-    },
-    {
       id: "singing",
       name: "Singing",
       mode: "offline",
@@ -139,36 +135,36 @@ export const data: SiteData = {
       ...singing,
     },
     {
-      id: "photography",
-      name: "Photography",
+      id: "painting",
+      name: "Painting",
       mode: "offline",
-      tagline: "Capture the essence of the day through your unique lens.",
-      bible: { text: "“The heavens declare the glory of God.”", reference: "Psalm 19:1" },
-      ...photography,
-    },
-    {
-      id: "quiz",
-      name: "Quiz",
-      mode: "offline",
-      tagline: "Test your knowledge of the Word. Fast, fun, and challenging.",
-      bible: { text: "“Study to shew thyself approved unto God.”", reference: "2 Timothy 2:15" },
-      ...quiz,
-    },
-    {
-      id: "clay-modeling",
-      name: "Miniature Clay Modeling",
-      mode: "offline",
-      tagline: "Shape your creativity from a lump of clay.",
-      bible: { text: "“We are the clay, and thou our potter.”", reference: "Isaiah 64:8" },
-      ...clayModeling,
+      tagline: "Let your brush tell the story of transformation.", // UNVERIFIED: written for the 2027 site, not from the invitation
+      bible: { text: "“The heavens declare the glory of God.”", reference: "Psalm 19:1" }, // UNVERIFIED: suggestion
+      ...painting,
     },
     {
       id: "block-and-tackle",
-      name: "Block and Tackle",
+      name: "Block & Tackle",
       mode: "offline",
       tagline: "Think on your feet and argue both sides of the story.",
       bible: { text: "“Be ready always to give an answer to every man that asketh you a reason of the hope that is in you.”", reference: "1 Peter 3:15" },
       ...blockAndTackle,
+    },
+    {
+      id: "mime",
+      name: "Mime",
+      mode: "offline",
+      tagline: "Say it all without saying a word.", // UNVERIFIED: written for the 2027 site, not from the invitation
+      bible: { text: "“Be still, and know that I am God.”", reference: "Psalm 46:10" }, // UNVERIFIED: suggestion
+      ...mime,
+    },
+    {
+      id: "quiz",
+      name: "Bible Quiz",
+      mode: "offline",
+      tagline: "Test your knowledge of the Word. Fast, fun, and challenging.",
+      bible: { text: "“Study to shew thyself approved unto God.”", reference: "2 Timothy 2:15" },
+      ...quiz,
     },
     {
       id: "surprise-event",
@@ -177,6 +173,14 @@ export const data: SiteData = {
       tagline: "Expect the unexpected. Anything could happen!",
       bible: { text: "“Call unto me, and I will answer thee, and shew thee great and mighty things.”", reference: "Jeremiah 33:3" },
       ...surpriseEvent,
+    },
+    {
+      id: "treasure-hunt",
+      name: "Treasure Hunt",
+      mode: "offline",
+      tagline: "Race through clues, solve the mystery, claim the treasure.",
+      bible: { text: "“Seek, and ye shall find.”", reference: "Matthew 7:7" },
+      ...treasureHunt,
     },
     {
       id: "reels",
@@ -198,27 +202,20 @@ export const data: SiteData = {
 
   generalRules: {
     items: [
-      { label: "Age limit", content: "All participants should be between 18 and 35 years of age." },
-      { label: "Reporting time", content: "Registration desks open at 9:30 AM on the event day. Please be on time." }, // UPDATE
-      {
-        label: "Registration fees",
-        content: "Church Registration: ₹1000 | Individual Entry: ₹100. (Fees are subject to change).", // UPDATE
-      },
-      {
-        label: "Discipline",
-        content:
-          "Please adhere to the schedule, follow volunteer instructions, and respect the church campus property. No abusive language or disruptive behavior will be tolerated.",
-      },
-      { label: "Final decision", content: "The judges' decision will be final for all events." },
+      { label: "Age limit", content: "Participants should be of age 18-35.", icon: "user" },
+      { label: "Reporting time", content: "Registration starts by 9:30 am.", icon: "clock" },
+      { label: "Registration fees", content: "Church registration: Rs 1000/-. Individual registration: Rs 100/-.", icon: "church" },
+      { label: "Discipline", content: "Keep up the TIME and maintain DISCIPLINE inside the church.", icon: "shield" },
+      { label: "Final decision", content: "Judges' decision will be final for all events.", icon: "gavel" },
     ],
     finalNote: "Detailed judging criteria and any last-minute updates will be announced closer to the event date.",
   },
 
-  // UPDATE: times are from 2026. Add `eventId` to a line to link it to an event.
+  // UNVERIFIED: the invitation only gives the 9:30 am registration; the other times are from 2026. Add `eventId` to a line to link it to an event.
   schedule: [
     {
       day: "Event day",
-      date: "date",
+      date: "Saturday, 23 January 2027",
       items: [
         { time: "09:30 AM", title: "Registration & Fellowship" },
         { time: "10:00 AM", title: "Opening Session & Prayer" },
@@ -231,18 +228,17 @@ export const data: SiteData = {
     },
   ],
 
-  // UNVERIFIED: names and numbers are from 2026 - confirm they are still current.
   contacts: {
     list: [
-      { name: "Charles", phone: "9710629387" },
+      { name: "Abraham", phone: "9344045656" },
       { name: "Presley", phone: "9003126573" },
-      { name: "Prathip", phone: "9791441154" },
+      { name: "Pravin", phone: "8122185678" },
       { name: "Alan", phone: "9940150411" },
     ],
   },
 
   submissions: {
-    email: "csichurchofjesuschrist@gmail.com", // UNVERIFIED: 2026 address
+    email: "csichurchofjesuschrist@gmail.com", // matches the 2027 invitation
     instructions: "Email your submission to the address below. Include your church name and a contact person.",
     mailBody: "Church name:\nContact person:\nPhone number:\nLink to the submission:\n",
   },

@@ -1,71 +1,66 @@
 @import "tailwindcss";
-@import "@fontsource-variable/grenze-gotisch";
-@import "@fontsource-variable/cinzel";
+@import "@fontsource-variable/antonio";
+@import "@fontsource-variable/outfit";
 @import "@fontsource-variable/eb-garamond";
 @import "@fontsource-variable/eb-garamond/wght-italic.css";
 @import "@fontsource-variable/noto-serif-tamil";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
-/* "Olive grove" palette (Psalm 52:8 a green olive tree, Genesis 8:11 the olive leaf, Psalm 23:5 oil): olive green and gold on warm stone. Edit here to re-theme. */
+/* "Metanoia" palette, taken from the printed invitation (Romans 12:2): deep plum, vivid purple, cream and gold.
+   One theme only. Edit here to re-theme. */
 @theme {
-  --color-stone: #f6f3e8; /* light page */
-  --color-linen: #fffef8; /* light surface */
-  --color-olive-ink: #2a2f14; /* light ink */
-  --color-olive: #566512; /* Ps 52:8 green olive tree: light primary */
-  --color-oil-gold: #c9a227; /* Ps 23:5 oil: light accent (decoration only) */
-  --color-teal-deep: #2f6f73; /* light "Online" tag */
-  --color-grove: #12150a; /* dark page */
-  --color-grove-surface: #1e2312; /* dark surface */
-  --color-leaf-ash: #f2f0df; /* dark text */
-  --color-leaf: #b7cc4b; /* Gen 8:11 the olive leaf: dark primary */
-  --color-oil: #e8c453; /* Ps 23:5 oil: dark accent */
-  --color-teal-light: #6fc4c0; /* dark "Online" tag */
-  --font-heading: "Grenze Gotisch Variable", "Noto Serif Tamil Variable", ui-serif, Georgia, serif;
-  --font-display: "Cinzel Variable", "Noto Serif Tamil Variable", ui-serif, Georgia, serif;
+  --color-plum: #45104b; /* deep plum: dark panels, header, footer */
+  --color-plum-soft: #5d1a65; /* lighter plum: cards on plum */
+  --color-purple: #7b2b83; /* vivid purple: primary on cream */
+  --color-cream: #f6eab7; /* cream page */
+  --color-sand: #f2e0a4; /* slightly deeper cream for alternate sections */
+  --color-card: #fff9e7; /* light card cream */
+  --color-gold: #f1c24b; /* gold: borders, ribbons, primary on plum */
+  --color-lavender: #b05dc0; /* soft purple accent */
+  --font-heading: "Antonio Variable", "Noto Serif Tamil Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Outfit Variable", "Noto Serif Tamil Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit Variable", "Noto Serif Tamil Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "EB Garamond Variable", "Noto Serif Tamil Variable", ui-serif, Georgia, serif;
 }
 
-/* Semantic tokens: light values here, dark values below. Components use only these. */
-:root {
-  --page: var(--color-stone);
-  --surface: var(--color-linen);
-  --body: var(--color-olive-ink);
-  --muted: #5e6440;
-  --primary: var(--color-olive);
-  --on-primary: #ffffff;
-  --accent: var(--color-oil-gold);
-  --on-accent: var(--color-olive-ink);
-  --tag-online: var(--color-teal-deep);
-  --on-tag-online: #ffffff;
-  --tag-offline: var(--color-oil-gold);
-  --on-tag-offline: var(--color-olive-ink);
-  --line: rgb(42 47 20 / 0.14);
-  --texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --texture-size: 160px 160px;
+/* Semantic tokens. Components use only these. The default is the cream page; .panel-plum switches a block to the
+   plum look, and .panel-cream switches a block inside a plum area back to cream. */
+:root,
+.panel-cream {
+  --page: var(--color-cream);
+  --surface: var(--color-card);
+  --body: var(--color-plum);
+  --muted: #6b3a70;
+  --primary: var(--color-purple);
+  --on-primary: #fff9e7;
+  --accent: var(--color-gold);
+  --on-accent: var(--color-plum);
+  --tag-online: var(--color-plum);
+  --on-tag-online: var(--color-cream);
+  --tag-offline: var(--color-gold);
+  --on-tag-offline: var(--color-plum);
+  --line: rgb(69 16 75 / 0.18);
 }
 
-[data-theme="dark"] {
-  color-scheme: dark;
-  --page: var(--color-grove);
-  --surface: var(--color-grove-surface);
-  --body: var(--color-leaf-ash);
-  --muted: #bdc09c;
-  --primary: var(--color-leaf);
-  --on-primary: var(--color-grove);
-  --accent: var(--color-oil);
-  --on-accent: var(--color-grove);
-  --tag-online: var(--color-teal-light);
-  --on-tag-online: var(--color-grove);
-  --tag-offline: var(--color-oil);
-  --on-tag-offline: var(--color-grove);
-  --line: rgb(242 240 223 / 0.16);
-  /* Fireflies over the grove. */
-  --texture:
-    radial-gradient(1px 1px at 20px 30px, rgb(183 204 75 / 0.5), transparent),
-    radial-gradient(1px 1px at 90px 70px, rgb(232 196 83 / 0.4), transparent),
-    radial-gradient(1.5px 1.5px at 150px 120px, rgb(242 240 223 / 0.3), transparent);
-  --texture-size: 200px 160px;
+.panel-plum {
+  --page: var(--color-plum);
+  --surface: var(--color-plum-soft);
+  --body: var(--color-cream);
+  --muted: #dccb94;
+  --primary: var(--color-gold);
+  --on-primary: var(--color-plum);
+  --accent: var(--color-gold);
+  --on-accent: var(--color-plum);
+  --tag-online: var(--color-lavender);
+  --on-tag-online: var(--color-plum);
+  --tag-offline: var(--color-gold);
+  --on-tag-offline: var(--color-plum);
+  --line: rgb(246 234 183 / 0.22);
+}
+
+.panel-plum,
+.panel-cream {
+  background-color: var(--page);
+  color: var(--body);
 }
 
 @theme inline {
@@ -84,42 +79,74 @@
   --color-line: var(--line);
 }
 
-/* Big headings use blackletter (Grenze Gotisch, like the Gutenberg Bible); small labels use carved capitals
-   (Cinzel, via font-display); body and verses use a book serif (EB Garamond). */
+/* Big headings use tall condensed capitals (Antonio, like the invitation titles); labels and body use a clean
+   geometric sans (Outfit); verses and quotes use a book serif (EB Garamond). */
 @layer base {
+  h1,
+  h2,
+  .font-heading {
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
   h1,
   h2 {
     font-family: var(--font-heading);
   }
+  blockquote,
+  .italic {
+    font-family: var(--font-serif);
+  }
   body {
-    font-size: 1.125rem;
+    font-size: 1.0625rem;
     line-height: 1.6;
-    background-image: var(--texture);
-    background-size: var(--texture-size);
   }
 }
 
-/* Double-rule frame, like the border of a Bible page. */
+/* Gold frame with a thin inner rule and soft corners, like the cards on the invitation. */
 .frame {
-  border: 1px solid var(--accent);
+  border: 2px solid var(--accent);
+  border-radius: 1.75rem;
   outline: 1px solid var(--accent);
-  outline-offset: -7px;
+  outline-offset: -8px;
 }
 
-/* Illuminated first letter. */
+/* Hexagon badge that holds an event icon, like the badges on the invitation. */
+.badge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: var(--primary);
+  color: var(--on-primary);
+  clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
+}
+
+/* Gold scroll: top and bottom bars around a block, like the theme verse on the invitation. */
+.scroll {
+  border-top: 14px solid var(--accent);
+  border-bottom: 14px solid var(--accent);
+  border-radius: 0.75rem;
+}
+
+/* Arch window, like the church frame on the invitation. */
+.arch {
+  border: 3px solid var(--primary);
+  border-radius: 999px 999px 1.5rem 1.5rem;
+  outline: 1px solid var(--accent);
+  outline-offset: -10px;
+}
+
+/* First letter of the opening paragraph. */
 .dropcap::first-letter {
   float: left;
-  font-family: var(--font-display);
-  font-size: 4.2em;
-  font-weight: 800;
+  font-family: var(--font-heading);
+  font-size: 4.6em;
+  font-weight: 700;
   line-height: 0.8;
   padding: 0.08em 0.12em 0 0;
   color: var(--primary);
-}
-
-/* Dark mode: rim light that follows the church outline, so the transparent image stays readable. */
-[data-theme="dark"] .img-rim {
-  filter: drop-shadow(0 0 1.5px rgb(242 240 223 / 0.85)) drop-shadow(0 0 22px rgb(232 196 83 / 0.16));
 }
 
 @media (prefers-reduced-motion: no-preference) {

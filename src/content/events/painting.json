@@ -1,0 +1,24 @@
+{
+  "description": "Let your brush tell the story of transformation.",
+  "facts": [
+    {
+      "label": "Participants",
+      "value": "2"
+    },
+    {
+      "label": "Time limit",
+      "value": "90 minutes"
+    }
+  ],
+  "rules": [
+    "The topic will be revealed on the spot, inspired by event theme.",
+    "Participants must bring their own paints and drawing materials. Thick gsm paper will be provided. No additional craft or decorative materials are allowed.",
+    "All artwork must be created entirely during the competition.",
+    "The final creation should be original, creative and respectful of the event’s spiritual theme.",
+    "Top paintings will be auctioned in support of the Church Building Fund.",
+    "Be prepared for surprise materials and creative challenges – embrace the unexpected and let your creativity transform along the way!"
+  ],
+  "submission": {
+    "required": false
+  }
+}

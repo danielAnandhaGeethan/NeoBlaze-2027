@@ -7,9 +7,8 @@
     }
   ],
   "rules": [
-    "The topic will be given on the spot.",
-    "You will have 2 minutes to prepare your thoughts.",
-    "Content must be clean, logical, and respectful."
+    "Topic will be given on the spot.",
+    "2 minutes of preparation time will be given."
   ],
   "submission": {
     "required": false

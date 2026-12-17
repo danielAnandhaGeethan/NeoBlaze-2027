@@ -3,12 +3,12 @@
   "facts": [
     {
       "label": "Participants",
-      "value": "3 per team (at least one female member required)"
+      "value": "3 per church (at least one female member required)"
     }
   ],
   "rules": [
     "A comprehensive briefing covering the event format, specific rules, and required procedures will be provided live on the spot.",
-    "A minimum of one (1) female participant is mandatory for all competing teams."
+    "Minimum one female participant is mandatory for all competing teams."
   ],
   "submission": {
     "required": false

@@ -1,6 +1,6 @@
 import { data } from "../data";
 import type { EventItem } from "../types";
-import { esc, eventTag, mailtoLink, sectionHeading } from "./shared";
+import { esc, eventBadge, eventTag, mailtoLink, sectionHeading } from "./shared";
 
 /** Opens the event that the URL hash points to (#event-<id>), so the card links land on an open panel. */
 function openFromHash(): void {
@@ -23,10 +23,10 @@ function submissionBlock(event: EventItem): string {
       : "";
     const format = event.submission.format ? `<p>${esc(event.submission.format)}</p>` : "";
     return `
-      <div class="frame rounded-md bg-page p-6">
+      <div class="frame bg-page p-6">
         <h4 class="font-display text-xs font-bold uppercase tracking-widest text-primary">${ui.submitLabel}</h4>
         <div class="mt-3 space-y-2 text-lg">${deadline}${format}</div>
-        <a href="${href}" class="mt-4 inline-block rounded-md bg-primary px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-on-primary hover:opacity-90">${ui.mailButton}</a>
+        <a href="${href}" class="mt-4 inline-block rounded-full bg-primary px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-on-primary hover:opacity-90">${ui.mailButton}</a>
         <p class="mt-2 text-sm text-muted">${submissions.email}</p>
       </div>`;
   } catch (e) {
@@ -49,9 +49,10 @@ export function eventPanelHtml(e: EventItem, open = false): string {
       : "";
     const rules = e.rules.map((r) => `<li>${esc(r)}</li>`).join("");
     return `
-      <details id="event-${e.id}" class="group scroll-mt-24 rounded-md border border-accent bg-surface"${open ? " open" : ""}>
+      <details id="event-${e.id}" class="group scroll-mt-24 rounded-3xl border-2 border-accent bg-surface"${open ? " open" : ""}>
         <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 [&::-webkit-details-marker]:hidden">
           <span class="flex flex-wrap items-center gap-3">
+            ${eventBadge(e.id)}
             <span class="font-heading text-3xl font-bold leading-tight">${esc(e.name)}</span>
             ${eventTag(e.mode)}
           </span>

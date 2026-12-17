@@ -2,14 +2,14 @@
   "description": "Create a stunning video reel based on the event theme and share it with the world. Your chance to make an impact online.",
   "facts": [],
   "rules": [
-    "Create a video in reel format (e.g., for Instagram/Facebook) based on the event theme.",
-    "The maximum duration is 1 minute.",
-    "All content must be 100% original. No plagiarism or using clips from other creators.",
-    "Content must be Christ-honoring. Any inappropriate videos will be immediately disqualified."
+    "Create a reel-format video based on the event theme, “Metanoia – Be Transformed”, inspired by Romans 12:2.",
+    "Video time limit: maximum 1 minute.",
+    "All content must be 100% original. Plagiarism or the use of clips from other creators or AI is not permitted.",
+    "The content must honor Christ. Any inappropriate videos will be disqualified immediately."
   ],
   "submission": {
     "required": true,
-    "deadline": "deadline",
-    "format": "Upload the video to Google Drive, set sharing to 'Anyone with the link', and email the link to the submission address. Include your church name and contact person in the email."
+    "deadline": "15 January 2027, 6pm",
+    "format": "Upload the video to Google Drive, set sharing to “Anyone with the link”, name the file “CHURCHNAME_REELS” and email the link to the submission address. Include your church name and contact person."
   }
 }

@@ -1,5 +1,5 @@
 import { data } from "../data";
-import { ornament } from "./shared";
+import { icon, ornament } from "./shared";
 
 const units = ["days", "hours", "minutes", "seconds"] as const;
 const unitMs = { days: 86_400_000, hours: 3_600_000, minutes: 60_000, seconds: 1_000 };
@@ -45,11 +45,11 @@ export function renderHero(): void {
     const root = document.getElementById("hero");
     if (!root) return;
     const { site, eventInfo, hero } = data;
-    const chip = "rounded-sm border border-accent bg-surface px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wider";
+    const chip = "inline-flex items-center gap-2 rounded-full border border-accent bg-surface px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wider";
     const cells = units
       .map(
         (unit) => `
-          <div class="frame rounded-md bg-surface p-3 text-center">
+          <div class="frame bg-surface p-3 text-center">
             <div data-unit="${unit}" class="font-display text-2xl font-extrabold tabular-nums sm:text-3xl">00</div>
             <div class="mt-1 font-display text-[10px] font-semibold uppercase tracking-widest text-muted">${hero.countdown.labels[unit]}</div>
           </div>`,
@@ -57,17 +57,17 @@ export function renderHero(): void {
       .join("");
 
     root.innerHTML = `
-      <div class="bg-linear-to-b from-primary/15 to-transparent">
+      <div class="bg-linear-to-b from-primary/10 to-transparent">
         <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-12 md:grid-cols-2 md:py-20">
           <div>
             <p class="mb-3 font-display text-xs font-bold uppercase tracking-[0.25em] text-primary">${site.subtitle}</p>
             <h1 class="text-5xl font-extrabold leading-none sm:text-7xl lg:text-8xl">${site.name} <span class="text-primary">${site.year}</span></h1>
             ${ornament("justify-start")}
-            <p class="text-2xl italic leading-snug text-muted">${hero.description}</p>
+            <p class="font-serif text-2xl italic leading-snug text-muted">${hero.description}</p>
             <div class="mt-6 flex flex-wrap gap-2">
-              <span class="${chip}">${eventInfo.date}</span>
-              <span class="${chip}">${eventInfo.time}</span>
-              <span class="${chip}">${eventInfo.venue}</span>
+              <span class="${chip}">${icon("calendar", 16)}${eventInfo.date}</span>
+              <span class="${chip}">${icon("clock", 16)}${eventInfo.time}</span>
+              <span class="${chip}">${icon("pin", 16)}${eventInfo.venue}</span>
             </div>
             <p class="mt-2 text-sm text-muted">${eventInfo.address}</p>
             <div id="countdown" class="mt-8 max-w-md">
@@ -75,13 +75,15 @@ export function renderHero(): void {
               <p data-live class="hidden font-display text-xl font-extrabold uppercase tracking-wide text-primary">${hero.countdown.liveText}</p>
             </div>
             <div class="mt-8 flex flex-wrap gap-3">
-              <a href="#events" class="rounded-md bg-primary px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-on-primary hover:opacity-90">${hero.buttons.events}</a>
-              <a href="${eventInfo.mapLink}" target="_blank" rel="noopener noreferrer" class="rounded-md border border-accent bg-surface px-6 py-3 font-display text-sm font-bold uppercase tracking-wider hover:border-primary">${hero.buttons.map}</a>
+              <a href="#events" class="rounded-full bg-primary px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-on-primary hover:opacity-90">${hero.buttons.events}</a>
+              <a href="${eventInfo.mapLink}" target="_blank" rel="noopener noreferrer" class="rounded-full border border-accent bg-surface px-6 py-3 font-display text-sm font-bold uppercase tracking-wider hover:border-primary">${hero.buttons.map}</a>
             </div>
           </div>
           <figure class="relative mx-auto w-full max-w-lg">
-            <img src="${hero.image.src}" alt="${hero.image.alt}" class="img-rim relative w-full" />
-            <figcaption class="relative mt-2 text-center text-sm text-muted">${hero.image.caption}</figcaption>
+            <div class="arch panel-cream px-6 pb-4 pt-16">
+              <img src="${hero.image.src}" alt="${hero.image.alt}" class="relative w-full mix-blend-multiply" />
+            </div>
+            <figcaption class="relative mt-3 text-center text-sm text-muted">${hero.image.caption}</figcaption>
           </figure>
         </div>
       </div>`;

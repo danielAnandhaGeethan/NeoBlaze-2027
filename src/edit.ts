@@ -12,8 +12,8 @@ const key = params.get("key") ?? "";
 const identity = data.events.find((e) => e.id === eventId);
 
 const input =
-  "w-full rounded-md border border-accent bg-surface px-3 py-2 text-lg focus:border-primary focus:outline-none";
-const small = "rounded-md border border-accent px-2 py-1 text-sm hover:border-primary";
+  "w-full rounded-xl border border-accent bg-surface px-3 py-2 text-lg focus:border-primary focus:outline-none";
+const small = "rounded-full border border-accent px-2 py-1 text-sm hover:border-primary";
 const label = "font-display text-xs font-bold uppercase tracking-widest text-primary";
 
 let state: EventContent | null = null;
@@ -24,7 +24,7 @@ let dirty = false;
 /** Replaces the page content with a single message card (errors, success). */
 function showMessage(html: string): void {
   try {
-    if (root) root.innerHTML = `<div class="frame rounded-md bg-surface p-6 text-lg">${html}</div>`;
+    if (root) root.innerHTML = `<div class="frame bg-surface p-6 text-lg">${html}</div>`;
   } catch (e) {
     console.error(":::::showMessage:::::", e);
   }
@@ -175,7 +175,7 @@ function renderForm(): void {
       : "";
     const banner =
       mode === "local"
-        ? `<p class="frame rounded-md bg-surface p-4 text-sm">Test mode: changes are saved on this computer, not sent for review.</p>`
+        ? `<p class="frame bg-surface p-4 text-sm">Test mode: changes are saved on this computer, not sent for review.</p>`
         : "";
     root.innerHTML = `
       <div class="space-y-8">
@@ -202,7 +202,7 @@ function renderForm(): void {
         ${sub}
         <input id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="hidden" />
         <div class="flex flex-wrap items-center gap-4">
-          <button id="save" type="button" data-action="save" class="rounded-md bg-primary px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-on-primary hover:opacity-90 disabled:opacity-50">Send for review</button>
+          <button id="save" type="button" data-action="save" class="rounded-full bg-primary px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-on-primary hover:opacity-90 disabled:opacity-50">Send for review</button>
           <p id="status" role="status" aria-live="polite" class="text-lg"></p>
         </div>
         <section class="space-y-3">

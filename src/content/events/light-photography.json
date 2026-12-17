@@ -3,13 +3,13 @@
   "facts": [],
   "rules": [
     "Photos must be freshly clicked for this event. No old photos, AI-generated images, or stock photos.",
-    "Submissions must be in JPG or PNG format.",
+    "Submission format: JPG or PNG.",
     "Basic editing (brightness, contrast, color correction) is allowed. Heavy manipulation (adding/removing objects, composite images) is not allowed.",
     "Prioritize your safety above all else while taking your photos."
   ],
   "submission": {
     "required": true,
-    "deadline": "deadline",
-    "format": "Submit one photo per participant: upload it to Google Drive and email the link to the submission address."
+    "deadline": "15 January 2027, 6pm",
+    "format": "Upload the photo to Google Drive, name the file “CHURCHNAME_PHOTOGRAPHY” and email the link to the submission address. Include your church name and contact person."
   }
 }
